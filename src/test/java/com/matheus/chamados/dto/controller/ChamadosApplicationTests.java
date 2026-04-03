@@ -1,4 +1,4 @@
-package com.matheus.chamados.controller;
+package com.matheus.chamados.dto.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,15 +1,17 @@
 package com.matheus.chamados.controller;
 
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
-import com.matheus.chamados.service.ChamadoService;
+import com.matheus.chamados.dto.ChamadoDTO;
 import com.matheus.chamados.model.Chamado;
-import org.springframework.web.bind.annotation.PostMapping;
-import  org.springframework.web.bind.annotation.RequestBody;
+import com.matheus.chamados.model.Status;
+import com.matheus.chamados.service.ChamadoService;
+import org.springframework.web.bind.annotation.*;
+import com.matheus.chamados.dto.ChamadoResponseDTO;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/chamados")
-public class ChamadoController{
+public class ChamadoController {
 
     private final ChamadoService chamadoService;
 
@@ -18,20 +20,30 @@ public class ChamadoController{
     }
 
     @GetMapping
-    public List<Chamado> listarChamados() {
-        return
-        chamadoService.listarChamados();
-
+    public List<ChamadoResponseDTO> listarChamados(@RequestParam(required = false) Status status) {
+        if (status != null) {
+            return
+                    chamadoService.buscarPorStatus(status);
+        } else {
+            return
+                    chamadoService.listarChamados();
+        }
     }
 
     @PostMapping
-    public Chamado criarChamado (@RequestBody Chamado chamado) {
-        return chamadoService.salvar(chamado);}
+    public Chamado criarChamado(@RequestBody ChamadoDTO dto) {
+        Chamado chamado = new Chamado();
 
-        @PutMapping("/{id}")
-        public Chamado atualizarChamado(@PathVariable Long id,
-                @RequestBody Chamado chamadoAtualizado) {
-            return chamadoService.atualizar(id,chamadoAtualizado);
-        }
+        chamado.setTitulo(dto.getTitulo());
+        chamado.setDescricao(dto.getDescricao());
+        chamado.setStatus(dto.getStatus());
+
+        return chamadoService.salvar(chamado);
+    }
+
+    @PutMapping("/{id}")
+    public Chamado atualizarChamado(@PathVariable Long id,
+                                    @RequestBody ChamadoDTO dto) {
+        return chamadoService.atualizar(id, dto);
+    }
 }
-

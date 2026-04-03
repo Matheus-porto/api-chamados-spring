@@ -11,6 +11,7 @@ public class Chamado {
 
     private String titulo;
     private String descricao;
+    private Status status;
 
     public Chamado() {
     }
@@ -43,4 +44,9 @@ public class Chamado {
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
-}
+
+    public Status getStatus(){return status;}
+        public void setStatus (Status status){
+            this.status = status;
+        }
+    }
